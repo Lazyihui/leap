@@ -36,27 +36,27 @@
 ## Phase 3 — Entity & Component（数据层）
 
 ### 3.1 玩家实体
-- [ ] `Entities/PlayerEntity.cs` — MonoBehaviour，字段：`state`、`velocity`、`isOnGround`、`wallSide`、`isInvincible`、`worldY`
+- [x] `Entities/PlayerEntity.cs` — MonoBehaviour，字段：`state`、`velocity`、`isOnGround`、`wallSide`、`isInvincible`、`worldY`
 
 ### 3.2 岩浆实体
-- [ ] `Entities/LavaEntity.cs` — MonoBehaviour，字段：`speed`、`worldY`
+- [x] `Entities/LavaEntity.cs` — MonoBehaviour，字段：`speed`、`worldY`
 
 ### 3.3 平台实体
-- [ ] `Entities/PlatformEntity.cs` — MonoBehaviour，字段：`platformType`、`side`（WallSide）、`worldY`
+- [x] `Entities/PlatformEntity.cs` — MonoBehaviour，字段：`platformType`、`side`（WallSide）、`worldY`
 
 ### 3.4 障碍物实体
-- [ ] `Entities/ObstacleEntity.cs` — MonoBehaviour，字段：`obstacleType`、`ownerPlatform`（PlatformEntity 引用）
+- [x] `Entities/ObstacleEntity.cs` — MonoBehaviour，字段：`obstacleType`、`ownerPlatform`（PlatformEntity 引用）
 
 ### 3.5 用户实体
-- [ ] `Entities/UserProgressComponent.cs` — 字段：`unlockedChapter`、`unlockedLevel`
-- [ ] `Entities/UserScoreComponent.cs` — 字段：`bestScoreGlobal`、`bestScores`（Dictionary<string,int>）
-- [ ] `Entities/UserSettingComponent.cs` — 字段：`bgmOn`、`sfxOn`、`vibrateOn`
-- [ ] `Entities/UserReviveComponent.cs` — 字段：`hasRevived`
-- [ ] `Entities/UserEntity.cs` — 聚合上述 4 个 Component
+- [x] `Entities/UserProgressComponent.cs` — 字段：`unlockedChapter`、`unlockedLevel`
+- [x] `Entities/UserScoreComponent.cs` — 字段：`bestScoreGlobal`、`bestScores`（Dictionary<string,int>）
+- [x] `Entities/UserSettingComponent.cs` — 字段：`bgmOn`、`sfxOn`、`vibrateOn`
+- [x] `Entities/UserReviveComponent.cs` — 字段：`hasRevived`
+- [x] `Entities/UserEntity.cs` — 聚合上述 4 个 Component
 
 ### 3.6 游戏状态实体
-- [ ] `Entities/GameSystemState.cs` — 字段：`isPlaying`、`isPaused`、`phase`（GamePhase）、`currentHeight`、`hasRevived`
-- [ ] `Entities/GameEntity.cs` — 聚合 GameSystemState，持有当前章节/关卡编号
+- [x] `Entities/GameSystemState.cs` — 字段：`isPlaying`、`isPaused`、`phase`（GamePhase）、`currentHeight`、`hasRevived`
+- [x] `Entities/GameEntity.cs` — 聚合 GameSystemState，持有当前章节/关卡编号
 
 ---
 
