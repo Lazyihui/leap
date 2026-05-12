@@ -1,0 +1,7 @@
+{
+  "defaultMode": "bypassPermissions",
+  "denyList": [
+    "Bash(git push*)",
+    ".claude/settings*.json"
+  ]
+}
