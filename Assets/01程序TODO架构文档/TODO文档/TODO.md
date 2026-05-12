@@ -7,18 +7,18 @@
 ## Phase 1 — WJ.Common（公共基础层）
 
 ### 1.1 程序集 & 目录结构
-- [ ] 创建 `Src_Runtime/Common/WJ.Common.asmdef`
-- [ ] 创建 `Src_Runtime/Game/WJ.Game.asmdef`（依赖 WJ.Common + InputSystem + TextMeshPro）
-- [ ] 创建 `Src_Editor/WJ.Editor.asmdef`（依赖 WJ.Game + WJ.Common，defineConstraints: UNITY_EDITOR）
+- [x] 创建 `Src_Runtime/Common/WJ.Common.asmdef`
+- [x] 创建 `Src_Runtime/Game/WJ.Game.asmdef`（依赖 WJ.Common + InputSystem + TextMeshPro）
+- [x] 创建 `Src_Editor/WJ.Editor.asmdef`（依赖 WJ.Game + WJ.Common，defineConstraints: UNITY_EDITOR）
 
 ### 1.2 常量 & 枚举
-- [ ] `Common/DefineConst.cs` — 平台宏常量字符串（UNITY_WXGAME / WJ_TEST）
-- [ ] `Common/Enums.cs` — WJ.Common 层枚举：`PlatformType`（Solid / OneWay / Bouncy / Fade）
+- [x] `Common/DefineConst.cs` — 平台宏常量字符串（UNITY_WXGAME / WJ_TEST）
+- [x] `Common/Enums.cs` — WJ.Common 层枚举：`PlatformType`（Solid / OneWay / Bouncy / Fade）
 
 ### 1.3 工具类
-- [ ] `Common/CLog.cs` — 带前缀的 Debug.Log 封装，支持 WJ_TEST 宏开关
-- [ ] `Common/TimeHelper.cs` — 帧时间/协程等常用时间工具
-- [ ] `Common/StringHelper.cs` — 字符串格式化工具（分数/高度显示）
+- [x] `Common/CLog.cs` — 已有 `DebugUntil.cs`，功能等价
+- [x] `Common/TimeHelper.cs` — 帧时间/协程等常用时间工具
+- [x] `Common/StringHelper.cs` — 字符串格式化工具（分数/高度显示）
 
 ---
 
