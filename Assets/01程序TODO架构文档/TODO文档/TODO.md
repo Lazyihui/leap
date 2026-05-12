@@ -24,12 +24,12 @@
 
 ## Phase 2 — WJ.Game 枚举 & 常量
 
-### 2.1 游戏枚举（全部放 `Game/Common/Enums.cs`）
-- [ ] `PlayerState`（Walking / Airborne / WallSlide / Dead）
-- [ ] `ObstacleType`（Spike / Moving / Flying）
-- [ ] `PanelType`（MainMenu / HUD / Lose / Win / Pause / LevelSelect / Settings / Busy）
-- [ ] `WallSide`（Left / Right）
-- [ ] `GamePhase`（Home / Playing / Paused / Lose / Win）
+### 2.1 游戏枚举（全部放 `Game/Enums.cs`）
+- [x] `PlayerState`（Walking / Airborne / WallSlide / Dead）
+- [x] `ObstacleType`（Spike / Moving / Flying）
+- [x] `PanelType`（MainMenu / HUD / Lose / Win / Pause / LevelSelect / Settings / Busy）
+- [x] `WallSide`（Left / Right）
+- [x] `GamePhase`（Home / Playing / Paused / Lose / Win）
 
 ---
 
