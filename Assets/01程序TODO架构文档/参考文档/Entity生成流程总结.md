@@ -639,15 +639,55 @@ public void Init(int entityID, Canvas canvas_World) {
 
 ---
 
-## 九、新增 Entity 时的检查清单
+## 九、目录结构规范
 
+每个 Entity 独占一个子目录，目录内放该 Entity 相关的所有文件。
+
+```
+Entities/
+├── Player/
+│   └── PlayerEntity.cs
+├── Lava/
+│   └── LavaEntity.cs
+├── Platform/
+│   ├── PlatformEntity.cs
+│   ├── PlatformPool.cs
+│   └── PlatformRepository.cs
+├── Obstacle/
+│   ├── ObstacleEntity.cs
+│   ├── ObstaclePool.cs
+│   └── ObstacleRepository.cs
+├── User/
+│   ├── UserEntity.cs
+│   ├── UserProgressComponent.cs
+│   ├── UserScoreComponent.cs
+│   ├── UserSettingComponent.cs
+│   └── UserReviveComponent.cs
+└── Game/
+    ├── GameEntity.cs
+    └── GameSystemState.cs
+```
+
+**规则：**
+
+| 规则 | 说明 |
+|------|------|
+| 一 Entity 一目录 | 目录名与 Entity 名一致（去掉 `Entity` 后缀），如 `Platform/` |
+| Pool / Repository 同目录 | `PlatformPool.cs` 和 `PlatformRepository.cs` 放在 `Platform/` 里 |
+| Component 随 Entity | `UserXxxComponent.cs` 全部放在 `User/` 里 |
+| 纯状态类随所属 Entity | `GameSystemState.cs` 放在 `Game/` 里 |
+
+---
+
+## 十、新增 Entity 时的检查清单
+
+- [ ] 在 `Entities/` 下新建以实体名命名的子目录（如 `Entities/Item/`）
 - [ ] Entity 类继承 `MonoBehaviour`（或纯数据类）
-- [ ] 包含 `uniqueID` 和 `typeID`（纯数据 Entity 视需要而定）
-- [ ] 实现 `Ctor()` / `Init()` / `Reuse()` / `Release()`（仅 MonoBehaviour）
+- [ ] 走 Pool 的 Entity 实现 `Ctor()` / `Init()` / `Reuse()` / `Release()`
 - [ ] `Ctor()` 最后调用 `Release()`，确保初始状态为隐藏
 - [ ] `Init()` 停止所有 Coroutine 并重置 Transform
+- [ ] Pool / Repository 文件放在同一子目录
 - [ ] Domain 是 **静态类**，包含 `Create()` / `Spawn()` / `Unspawn()`
-- [ ] Spawn 内先 `TryGet` 验证 SO，失败返回 `null` + `LogError`
 - [ ] Spawn 顺序: Reuse → 赋字段 → Init → Repository.Add
 - [ ] Unspawn 顺序: 清理资源 → Repository.Remove → Release（/Release_Ease）→ Pool.Return
 - [ ] Pool 选型: 单类型用 `List<T>`，多 Prefab 用 `Dictionary<Type, List<T>>`
