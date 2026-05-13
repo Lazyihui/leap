@@ -3,7 +3,6 @@ using UnityEngine;
 namespace WJ {
 
     // 游戏上下文：所有运行时依赖的容器，由 ClientMain 创建并持有
-    // 注：此为 Phase 7 前向引用桩，Phase 10 补全构造与事件绑定
     public class GameContext {
 
         // ---- 基础设施 ----
@@ -30,7 +29,12 @@ namespace WJ {
         public ObstacleRepository obstacleRepository;
 
         // ---- 系统事件 ----
-        public GameSystemEvents gameSystemEvents;
+        public GameSystemEvents events_Game;           // 游戏运行期事件（跳跃/死亡/通关/暂停）
+        public HomeSystemEvents events_Home;           // 主菜单事件（开始/进关卡选择）
+        public LoseSystemEvents events_Lose;           // 死亡面板事件（重试/复活/返回）
+        public WinSystemEvents events_Win;             // 通关面板事件（下一关/返回）
+        public PauseSystemEvents events_Pause;         // 暂停菜单事件（继续/退出）
+        public LevelSelectSystemEvents events_LevelSelect; // 关卡选择事件（选中关卡）
 
         // ---- Unity 组件 ----
         public Camera mainCamera; // 主摄像机
