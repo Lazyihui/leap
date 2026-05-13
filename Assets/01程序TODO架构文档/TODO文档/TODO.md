@@ -112,31 +112,31 @@
 ## Phase 7 — Controller 层
 
 ### 7.1 输入控制器
-- [ ] `Controllers/InputController.cs` — 静态类，`Tick(ctx)` 消费 InputModule 状态 → 触发 `events_Game.OnJumpHandle`
+- [x] `Controllers/InputController.cs` — 静态类，`Tick(ctx)` 消费 InputModule 状态 → 触发 `events_Game.OnJumpHandle`
 
 ### 7.2 玩家控制器
-- [ ] `Controllers/PlayerController.cs` — 静态类，状态机主体：
-  - [ ] `Tick(ctx, dt)` — 重力/移动/贴墙检测/落地检测
-  - [ ] `HandleJump(ctx)` — 根据当前状态处理跳跃
-  - [ ] `SetInvincible(ctx, duration)` — 设置无敌时长
-  - [ ] `ResetToPosition(ctx, pos)` — 复活后重置位置
+- [x] `Controllers/PlayerController.cs` — 静态类，状态机主体：
+  - [x] `Tick(ctx, dt)` — 重力/移动/贴墙检测/落地检测
+  - [x] `HandleJump(ctx)` — 根据当前状态处理跳跃
+  - [x] `SetInvincible(ctx, duration)` — 设置无敌时长
+  - [x] `ResetToPosition(ctx, pos)` — 复活后重置位置
 
 ### 7.3 岩浆控制器
-- [ ] `Controllers/LavaController.cs` — 静态类：
-  - [ ] `Tick(ctx, dt)` — 岩浆上升逻辑
-  - [ ] `ResetBelowScreen(ctx)` — 复活后下移到屏幕外
+- [x] `Controllers/LavaController.cs` — 静态类：
+  - [x] `Tick(ctx, dt)` — 岩浆上升逻辑
+  - [x] `ResetBelowScreen(ctx)` — 复活后下移到屏幕外
 
 ### 7.4 摄像机控制器
-- [ ] `Controllers/CameraController.cs` — 静态类，`Tick(ctx, dt)` Y 轴只升不降 Lerp 追随
+- [x] `Controllers/CameraController.cs` — 静态类，`Tick(ctx, dt)` Y 轴只升不降 Lerp 追随
 
 ### 7.5 关卡控制器
-- [ ] `Controllers/LevelController.cs` — 静态类：
-  - [ ] `NewLevelIE(ctx, config)` 协程 — 清理 → 重置实体 → 生成初始平台/障碍物
-  - [ ] `Tick(ctx)` — 动态生成新平台/回收旧平台
-  - [ ] `ClearLevel(ctx)` — 回收所有平台和障碍物
+- [x] `Controllers/LevelController.cs` — 静态类：
+  - [x] `NewLevelIE(ctx, config)` 协程 — 清理 → 重置实体 → 生成初始平台/障碍物
+  - [x] `Tick(ctx)` — 动态生成新平台/回收旧平台
+  - [x] `ClearLevel(ctx)` — 回收所有平台和障碍物
 
 ### 7.6 存档控制器
-- [ ] `Controllers/SaveController.cs` — 静态类，`Load(ctx)` / `Save(ctx)`，PlayerPrefs JSON 序列化
+- [x] `Controllers/SaveController.cs` — 静态类，`Load(ctx)` / `Save(ctx)`，PlayerPrefs JSON 序列化
 
 ---
 
