@@ -14,7 +14,7 @@ namespace WJ {
 
             // 触屏按下时派发跳跃事件
             if (ctx.inputModule.IsTouchDown) {
-                ctx.gameSystemEvents.OnJumpHandle?.Invoke();
+                ctx.events_Game.OnJumpHandle?.Invoke();
             }
         }
     }

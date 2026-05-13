@@ -165,12 +165,12 @@
 
 ## Phase 10 — GameContext & ClientMain
 
-- [ ] `GameContext.cs` — 纯数据容器，持有所有 Entity / Module / Manager / Controller / Repository / Pool / Events 引用
-- [ ] `ClientMain.cs` — MonoBehaviour 主入口：
-  - [ ] `Start()` — 创建 GameContext，实例化依赖，调用 `BindingEvents()`，启动 `InitIE()`
-  - [ ] `Update()` — 主循环（InputController → PlayerController → LavaController → CameraController → LevelController → CollisionSystem → HUD → Audio → VFX）
-  - [ ] `BindingEvents()` — 建立所有事件链路
-  - [ ] `InitIE()` 协程 — AudioManager.Init → SaveController.Load → 加载关卡配置 → 打开主菜单
+- [x] `GameContext.cs` — 纯数据容器，持有所有 Entity / Module / Manager / Controller / Repository / Pool / Events 引用
+- [x] `ClientMain.cs` — MonoBehaviour 主入口：
+  - [x] `Start()` — 创建 GameContext，实例化依赖，调用 `BindingEvents()`，启动 `InitIE()`
+  - [x] `Update()` — 主循环（InputController → PlayerController → LavaController → CameraController → LevelController → CollisionSystem → HUD → Audio → VFX）
+  - [x] `BindingEvents()` — 建立所有事件链路
+  - [x] `InitIE()` 协程 — SaveController.Load → 打开主菜单（Addressables 加载留 Phase 14）
 
 ---
 
