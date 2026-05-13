@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1042040364656453587}
   - component: {fileID: 88835011303558474}
   m_Layer: 0
-  m_Name: Pfb_Player
+  m_Name: Player_Entity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -7,7 +7,6 @@ namespace WJ.Systems_Home {
 
         // 打开主菜单（停止游戏 BGM，显示主菜单面板）
         public static void Open(GameContext ctx) {
-            ctx.gameEntity.state.phase = GamePhase.Home;
             PanelController_MainMenu.Open(ctx);
             // TODO: Phase 13 — AudioManager 播放主菜单 BGM
         }

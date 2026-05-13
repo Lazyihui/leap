@@ -5,7 +5,9 @@ using UnityEngine.UI;
 namespace WJ {
 
     // 主菜单面板：入口三按钮（开始/关卡选择/设置），不含任何业务逻辑
-    public class Panel_MainMenu : MonoBehaviour {
+    public class Panel_MainMenu : MonoBehaviour, IPanelAsset {
+
+        public PanelType Type => PanelType.MainMenu;
 
         [SerializeField] Button btn_start;       // 开始游戏
         [SerializeField] Button btn_levelSelect; // 进入关卡选择
@@ -24,15 +26,20 @@ namespace WJ {
 
             btn_start.onClick.AddListener(() => {
                 OnStartHandle?.Invoke();
+                DebugUntil.Log("Start Clicked");
             });
             btn_levelSelect.onClick.AddListener(() => {
                 OnLevelSelectHandle?.Invoke();
+                DebugUntil.Log("Level Select Clicked");
             });
             btn_settings.onClick.AddListener(() => {
                 OnSettingsHandle?.Invoke();
+                DebugUntil.Log("Settings Clicked");
             });
+        }
 
-            Hide();
+        public void Init() {
+            
         }
 
         public void Show() {

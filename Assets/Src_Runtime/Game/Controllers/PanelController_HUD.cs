@@ -18,9 +18,6 @@ namespace WJ.Controllers {
 
         // 将面板按钮回调接入事件系统（由 ClientMain.BindingEvents 调用一次）
         public static void Binding(GameContext ctx) {
-            ctx.panel_HUD.OnPauseHandle = () => {
-                ctx.events_Game.OnPauseHandle?.Invoke();
-            };
         }
     }
 }

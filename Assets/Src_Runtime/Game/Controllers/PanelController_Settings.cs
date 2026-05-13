@@ -31,7 +31,6 @@ namespace WJ.Controllers {
             panel.OnCloseHandle = () => {
                 // 关闭设置，重新显示主菜单
                 Close(ctx);
-                PanelController_MainMenu.Open(ctx);
             };
         }
     }

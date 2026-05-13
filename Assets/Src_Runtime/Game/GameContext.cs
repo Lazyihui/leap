@@ -7,12 +7,15 @@ namespace WJ {
 
         // ==== Module ====
         public InputModule inputModule;         // 触屏输入采样（MonoBehaviour）
+        public AssetModule assetModule;         // 资源加载（同步/异步）
 
         // ==== Manager ====
         public AudioManager audioManager;       // BGM / SFX 播放
         public VFXManager vfxManager;           // 粒子特效生命周期
         public AdsManager adsManager;           // 激励广告（MonoBehaviour）
         public VibrateManager vibrateManager;   // 震动反馈
+        public UIManager uiManager;               // UI 面板显示/隐藏，模态控制
+
 
         // ==== Entity ====
         public PlayerEntity playerEntity;       // 玩家实体（场景唯一 MonoBehaviour）
@@ -53,5 +56,15 @@ namespace WJ {
         // ==== Unity Engine ====
         public Camera mainCamera;          // 主摄像机
         public MonoBehaviour runner;       // 协程宿主（ClientMain 本身）
+
+        public GameContext() {
+            // 所有 SystemEvents 必须在构造时创建，否则 BindingEvents 会 NullRef
+            events_Game        = new GameSystemEvents();
+            events_Home        = new HomeSystemEvents();
+            events_Lose        = new LoseSystemEvents();
+            events_Win         = new WinSystemEvents();
+            events_Pause       = new PauseSystemEvents();
+            events_LevelSelect = new LevelSelectSystemEvents();
+        }
     }
 }

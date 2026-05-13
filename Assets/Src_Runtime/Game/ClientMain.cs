@@ -15,14 +15,35 @@ namespace WJ {
     public class ClientMain : MonoBehaviour {
 
         // ==== Module ====
+        public AssetModule assetModule;
+
+        // ==== Manager ====
+        public UIManager uiManager;
+
+
+
         GameContext ctx;
         bool isInit;
 
         // ==== 生命周期 ====
 
         void Start() {
+
+            // ctor
             ctx = new GameContext();
 
+            assetModule = new AssetModule();
+            assetModule.Ctor(); // 初始化内部字典
+
+            uiManager = GetComponentInChildren<UIManager>();
+            uiManager.Ctor();
+
+            // Inject
+            ctx.assetModule = assetModule;
+            ctx.uiManager = uiManager;
+
+            // TODO
+            ctx.uiManager.Inject(ctx.assetModule);
 
             // Step 4：绑定事件链路，启动初始化协程
             BindingEvents();
@@ -35,38 +56,19 @@ namespace WJ {
             }
 
             float dt = Time.deltaTime;
-
             // 采集输入（游戏运行时派发跳跃事件）
-            InputController.Tick(ctx);
-
-            // 仅在游戏进行中驱动物理与角色
-            if (ctx.gameEntity.state.isPlaying) {
-                PlayerController.Tick(ctx, dt);
-                LavaController.Tick(ctx, dt);
-                CameraController.Tick(ctx, dt);
-                LevelController.Tick(ctx);
-                CollisionSystem.Tick(ctx);
-                HUDController.Tick(ctx);
-            }
-
-            // 音频/特效每帧都要 Tick，与游戏状态无关
-            // lavaProximity: 岩浆 Y 与玩家 Y 的接近程度（0=很远, 1=紧贴），用于 BGM 渐强
-            float lavaProximity = CalcLavaProximity();
-            ctx.audioManager.Tick(dt, lavaProximity);
-            ctx.vfxManager.Tick(dt);
         }
 
         // ==== 初始化协程 ====
 
         IEnumerator InitIE() {
             // 读取本地存档，恢复用户进度和设置
-            SaveController.Load(ctx);
+            // SaveController.Load(ctx);
 
-            // TODO: Phase 14 — 通过 Addressables 异步加载 GameConfigSO 和首关 LevelConfigSO
-            // 当前阶段 gameConfig 通过 Inspector 直接赋入
+            // 加载资源
+            yield return assetModule.LoadAllIE();
 
             yield return null; // 留一帧给其他初始化
-
             // 打开主菜单
             HomeSystem.Open(ctx);
 
@@ -147,15 +149,6 @@ namespace WJ {
                 ctx.currentLevelConfig = config;
                 GameSystem.NewLevelIE(ctx, config);
             };
-
-            // ---- Panel Binding（将面板按钮接入各事件） ----
-            PanelController_MainMenu.Binding(ctx);
-            PanelController_HUD.Binding(ctx);
-            PanelController_Lose.Binding(ctx);
-            PanelController_Win.Binding(ctx);
-            PanelController_Pause.Binding(ctx);
-            PanelController_LevelSelect.Binding(ctx);
-            PanelController_Settings.Binding(ctx);
         }
 
         // ==== 应用焦点 / 退出 ====
@@ -175,23 +168,6 @@ namespace WJ {
             if (isInit) {
                 SaveController.Save(ctx);
             }
-        }
-
-        // ==== 私有工具 ====
-
-        // 计算岩浆与玩家的接近度（0=很远，1=紧贴），用于 AudioManager 的 BGM 渐强
-        float CalcLavaProximity() {
-            if (!isInit) {
-                return 0f;
-            }
-
-            float playerY = ctx.playerEntity.worldY;
-            float lavaY = ctx.lavaEntity.worldY;
-            float diff = playerY - lavaY; // 玩家在岩浆上方时为正值
-
-            // 以 20 个单位为"很安全"基准，接近 0 时接近度趋近 1
-            float safeDistance = 20f;
-            return Mathf.Clamp01(1f - diff / safeDistance);
         }
     }
 }
