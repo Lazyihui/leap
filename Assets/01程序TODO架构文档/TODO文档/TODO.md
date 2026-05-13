@@ -63,16 +63,16 @@
 ## Phase 4 — ScriptableObject 配置
 
 ### 4.1 数值配置
-- [ ] `Entities/GameConfigSO.cs` — 所有可调数值（walkSpeed / jumpVelocity / gravity / wallSlideSpeed / wallJumpHorizontalSpeed / wallTriggerDistance / platformSpacingY / lavaBaseSpeed / reviveInvincibleDuration / deathPauseDuration / cameraDeathBelowOffset）
+- [x] `Entities/GameConfigSO.cs` — 所有可调数值（walkSpeed / jumpVelocity / gravity / wallSlideSpeed / wallJumpHorizontalSpeed / wallTriggerDistance / platformSpacingY / lavaBaseSpeed / reviveInvincibleDuration / deathPauseDuration / cameraDeathBelowOffset）
 
 ### 4.2 关卡配置
-- [ ] `Entities/PlatformRuleSO.cs` — 字段：`platformType`、`spawnWeight`、`minY`、`maxY`、`canHaveObstacle`
-- [ ] `Entities/ObstacleRuleSO.cs` — 字段：`obstacleType`、`spawnWeight`
-- [ ] `Entities/LevelConfigSO.cs` — 字段：`chapter`、`levelIndex`、`platformRules[]`、`obstacleRules[]`、`lavaSpeedMultiplier`、`totalPlatformCount`
+- [x] `Entities/PlatformRuleSO.cs` — 字段：`platformType`、`spawnWeight`、`minY`、`maxY`、`canHaveObstacle`
+- [x] `Entities/ObstacleRuleSO.cs` — 字段：`obstacleType`、`spawnWeight`
+- [x] `Entities/LevelConfigSO.cs` — 字段：`chapter`、`levelIndex`、`platformRules[]`、`obstacleRules[]`、`lavaSpeedMultiplier`、`totalPlatformCount`
 
 ### 4.3 创建资源文件（Unity 编辑器内手动创建 So_* 资产，此处打勾代表 SO 类代码完成）
-- [ ] `GameConfigSO` 代码完成，可在 `Res_Runtime/Config/` 创建资产
-- [ ] `LevelConfigSO` 代码完成，可在 `Res_Runtime/Config/` 创建关卡资产
+- [x] `GameConfigSO` 代码完成，可在 `Res_Runtime/Config/` 创建资产
+- [x] `LevelConfigSO` 代码完成，可在 `Res_Runtime/Config/` 创建关卡资产
 
 ---
 
