@@ -51,9 +51,10 @@ namespace WJ {
             // 回收距相机底部超过一个间距的平台（含其上障碍物）
             float despawnY = camBottom - config.platformSpacingY;
             List<PlatformEntity> toUnspawn = new List<PlatformEntity>();
-            foreach (PlatformEntity platform in ctx.platformRepository.GetAll()) {
-                if (platform.worldY < despawnY) {
-                    toUnspawn.Add(platform);
+            int allPlatformCount = ctx.platformRepository.TakeAll(out PlatformEntity[] allPlatformArr);
+            for (int i = 0; i < allPlatformCount; i++) {
+                if (allPlatformArr[i].worldY < despawnY) {
+                    toUnspawn.Add(allPlatformArr[i]);
                 }
             }
             foreach (PlatformEntity platform in toUnspawn) {
@@ -87,15 +88,15 @@ namespace WJ {
         // 回收场上所有平台和障碍物（关卡结束/重开时调用）
         public static void ClearLevel(GameContext ctx) {
             // 先回收所有障碍物（防止 Platform 先回收后障碍物悬空引用）
-            List<ObstacleEntity> allObstacles = new List<ObstacleEntity>(ctx.obstacleRepository.GetAll());
-            foreach (ObstacleEntity obstacle in allObstacles) {
-                ObstacleDomain.Unspawn(ctx.obstaclePool, ctx.obstacleRepository, obstacle);
+            int obstacleCount = ctx.obstacleRepository.TakeAll(out ObstacleEntity[] allObstacles);
+            for (int i = 0; i < obstacleCount; i++) {
+                ObstacleDomain.Unspawn(ctx.obstaclePool, ctx.obstacleRepository, allObstacles[i]);
             }
 
             // 再回收所有平台
-            List<PlatformEntity> allPlatforms = new List<PlatformEntity>(ctx.platformRepository.GetAll());
-            foreach (PlatformEntity platform in allPlatforms) {
-                PlatformDomain.Unspawn(ctx.platformPool, ctx.platformRepository, platform);
+            int platformCount = ctx.platformRepository.TakeAll(out PlatformEntity[] allPlatforms);
+            for (int i = 0; i < platformCount; i++) {
+                PlatformDomain.Unspawn(ctx.platformPool, ctx.platformRepository, allPlatforms[i]);
             }
         }
 
@@ -220,9 +221,10 @@ namespace WJ {
         // 回收指定平台上绑定的所有障碍物
         static void RecyclePlatformObstacles(GameContext ctx, PlatformEntity platform) {
             List<ObstacleEntity> toUnspawn = new List<ObstacleEntity>();
-            foreach (ObstacleEntity obstacle in ctx.obstacleRepository.GetAll()) {
-                if (obstacle.ownerPlatform == platform) {
-                    toUnspawn.Add(obstacle);
+            int obstacleCount = ctx.obstacleRepository.TakeAll(out ObstacleEntity[] allObstacles);
+            for (int i = 0; i < obstacleCount; i++) {
+                if (allObstacles[i].ownerPlatform == platform) {
+                    toUnspawn.Add(allObstacles[i]);
                 }
             }
 

@@ -49,11 +49,11 @@ namespace WJ {
 
         public GameContext() {
             // 所有 SystemEvents 必须在构造时创建，否则 BindingEvents 会 NullRef
-            events_Game        = new GameSystemEvents();
-            events_Home        = new HomeSystemEvents();
-            events_Lose        = new LoseSystemEvents();
-            events_Win         = new WinSystemEvents();
-            events_Pause       = new PauseSystemEvents();
+            events_Game = new GameSystemEvents();
+            events_Home = new HomeSystemEvents();
+            events_Lose = new LoseSystemEvents();
+            events_Win = new WinSystemEvents();
+            events_Pause = new PauseSystemEvents();
             events_LevelSelect = new LevelSelectSystemEvents();
         }
     }

@@ -6,7 +6,13 @@ namespace WJ {
     // 运行时活跃平台登记表
     public class PlatformRepository {
 
-        List<PlatformEntity> list = new List<PlatformEntity>();
+        List<PlatformEntity> list;
+        PlatformEntity[] tempArray;
+
+        public PlatformRepository() {
+            list = new List<PlatformEntity>();
+            tempArray = new PlatformEntity[100];
+        }
 
         public void Add(PlatformEntity entity) {
             if (entity == null) {
@@ -26,9 +32,15 @@ namespace WJ {
             list.Remove(entity);
         }
 
-        // 返回当前所有活跃平台（直接暴露内部列表，调用方不要修改）
-        public List<PlatformEntity> GetAll() {
-            return list;
+        // 将当前所有活跃平台复制到 tempArray，返回数量
+        public int TakeAll(out PlatformEntity[] entities) {
+            int count = list.Count;
+            if (count > tempArray.Length) {
+                tempArray = new PlatformEntity[count];
+            }
+            list.CopyTo(tempArray, 0);
+            entities = tempArray;
+            return count;
         }
 
         // 返回 worldY 最高的平台，供生成系统计算下一个平台位置
