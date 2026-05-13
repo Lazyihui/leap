@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using WJ.Controllers;
 using WJ.Systems_Game;
 
 namespace WJ.Systems_Revive {
@@ -43,10 +44,9 @@ namespace WJ.Systems_Revive {
             // 给予无敌帧（时长来自配置）
             PlayerController.SetInvincible(ctx, ctx.gameConfig.reviveInvincibleDuration);
 
-            // 恢复游戏 Tick
+            // 关闭死亡面板，恢复游戏 Tick
+            PanelController_Lose.Close(ctx);
             GameSystem.Resume(ctx);
-
-            // TODO: Phase 12 — 关闭 Panel_Lose
         }
     }
 }

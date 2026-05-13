@@ -1,4 +1,4 @@
-using UnityEngine;
+using WJ.Controllers;
 
 namespace WJ.Systems_Pause {
 
@@ -10,12 +10,12 @@ namespace WJ.Systems_Pause {
             ctx.gameEntity.state.isPaused = true;
             ctx.gameEntity.state.isPlaying = false;
             ctx.gameEntity.state.phase = GamePhase.Paused;
-            // TODO: Phase 12 — PanelController_Pause.Open(ctx)
+            PanelController_Pause.Open(ctx);
         }
 
         // 关闭暂停菜单（恢复由 GameSystem.Resume 负责，此处只关面板）
         public static void Close(GameContext ctx) {
-            // TODO: Phase 12 — PanelController_Pause.Close(ctx)
+            PanelController_Pause.Close(ctx);
         }
     }
 }

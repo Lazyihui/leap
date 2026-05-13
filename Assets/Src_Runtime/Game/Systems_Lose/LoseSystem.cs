@@ -22,7 +22,7 @@ namespace WJ.Systems_Lose {
             // 更新存档（本局分数可能刷新历史最高）
             SaveController.Save(ctx);
 
-            // TODO: Phase 12 — PanelController_Lose.Open(ctx)
+            PanelController_Lose.Open(ctx);
         }
     }
 }

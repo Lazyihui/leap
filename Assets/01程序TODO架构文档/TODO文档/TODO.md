@@ -184,26 +184,26 @@
 ## Phase 12 — UI Panels
 
 ### 12.1 基类
-- [ ] `Panels/Panel_Base.cs` — MonoBehaviour，管理 CanvasGroup 显隐，提供 `Show()` / `Hide()`
+- [x] 无 Panel_Base，CanvasGroup 显隐逻辑直接写在各面板自身脚本里
 
 ### 12.2 各面板 MonoBehaviour（绑定 UI 引用）
-- [ ] `Panels/Panel_MainMenu.cs`
-- [ ] `Panels/Panel_HUD.cs`
-- [ ] `Panels/Panel_Lose.cs`
-- [ ] `Panels/Panel_Win.cs`
-- [ ] `Panels/Panel_Pause.cs`
-- [ ] `Panels/Panel_LevelSelect.cs`
-- [ ] `Panels/Panel_Settings.cs`
-- [ ] `Panels/Panel_Busy.cs`
+- [x] `Panels/Panel_MainMenu.cs`
+- [x] `Panels/Panel_HUD.cs`
+- [x] `Panels/Panel_Lose.cs`
+- [x] `Panels/Panel_Win.cs`
+- [x] `Panels/Panel_Pause.cs`
+- [x] `Panels/Panel_LevelSelect.cs`
+- [x] `Panels/Panel_Settings.cs`
+- [x] `Panels/Panel_Busy.cs`
 
 ### 12.3 PanelController（业务逻辑）
-- [ ] `Controllers/PanelController_MainMenu.cs`
-- [ ] `Controllers/PanelController_HUD.cs`
-- [ ] `Controllers/PanelController_Lose.cs`
-- [ ] `Controllers/PanelController_Win.cs`
-- [ ] `Controllers/PanelController_Pause.cs`
-- [ ] `Controllers/PanelController_LevelSelect.cs`
-- [ ] `Controllers/PanelController_Settings.cs`
+- [x] `Controllers/PanelController_MainMenu.cs`
+- [x] `Controllers/PanelController_HUD.cs`
+- [x] `Controllers/PanelController_Lose.cs`
+- [x] `Controllers/PanelController_Win.cs`
+- [x] `Controllers/PanelController_Pause.cs`
+- [x] `Controllers/PanelController_LevelSelect.cs`
+- [x] `Controllers/PanelController_Settings.cs`
 
 ---
 

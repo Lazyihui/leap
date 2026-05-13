@@ -1,4 +1,4 @@
-using UnityEngine;
+using WJ.Controllers;
 
 namespace WJ.Systems_LevelSelect {
 
@@ -7,12 +7,12 @@ namespace WJ.Systems_LevelSelect {
 
         // 打开关卡选择面板
         public static void Open(GameContext ctx) {
-            // TODO: Phase 12 — PanelController_LevelSelect.Open(ctx)
+            PanelController_LevelSelect.Open(ctx);
         }
 
         // 关闭关卡选择面板（返回主菜单）
         public static void Close(GameContext ctx) {
-            // TODO: Phase 12 — PanelController_LevelSelect.Close(ctx)
+            PanelController_LevelSelect.Close(ctx);
         }
     }
 }

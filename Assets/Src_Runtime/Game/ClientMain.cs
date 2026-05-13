@@ -26,6 +26,16 @@ namespace WJ {
         // 各类型障碍物预制体（索引与 ObstacleType 枚举对齐：Spike/Moving/Flying）
         [SerializeField] ObstacleEntity[] obstaclePrefabs;
 
+        // 所有 UI 面板（在 Scene_Game 中拖入）
+        [SerializeField] Panel_MainMenu panel_MainMenu;
+        [SerializeField] Panel_HUD panel_HUD;
+        [SerializeField] Panel_Lose panel_Lose;
+        [SerializeField] Panel_Win panel_Win;
+        [SerializeField] Panel_Pause panel_Pause;
+        [SerializeField] Panel_LevelSelect panel_LevelSelect;
+        [SerializeField] Panel_Settings panel_Settings;
+        [SerializeField] Panel_Busy panel_Busy;
+
         GameContext ctx;
         bool isInit;
 
@@ -75,7 +85,26 @@ namespace WJ {
             ctx.events_Pause = events_Pause;
             ctx.events_LevelSelect = events_LevelSelect;
 
-            // Step 3：绑定事件链路，启动初始化协程
+            // Step 3：注入面板引用，初始化各面板（Ctor 只调一次）
+            ctx.panel_MainMenu = panel_MainMenu;
+            ctx.panel_HUD = panel_HUD;
+            ctx.panel_Lose = panel_Lose;
+            ctx.panel_Win = panel_Win;
+            ctx.panel_Pause = panel_Pause;
+            ctx.panel_LevelSelect = panel_LevelSelect;
+            ctx.panel_Settings = panel_Settings;
+            ctx.panel_Busy = panel_Busy;
+
+            panel_MainMenu.Ctor();
+            panel_HUD.Ctor();
+            panel_Lose.Ctor();
+            panel_Win.Ctor();
+            panel_Pause.Ctor();
+            panel_LevelSelect.Ctor();
+            panel_Settings.Ctor();
+            panel_Busy.Ctor();
+
+            // Step 4：绑定事件链路，启动初始化协程
             BindingEvents();
             StartCoroutine(InitIE());
         }
@@ -198,6 +227,15 @@ namespace WJ {
                 ctx.currentLevelConfig = config;
                 GameSystem.NewLevelIE(ctx, config);
             };
+
+            // ---- Panel Binding（将面板按钮接入各事件） ----
+            PanelController_MainMenu.Binding(ctx);
+            PanelController_HUD.Binding(ctx);
+            PanelController_Lose.Binding(ctx);
+            PanelController_Win.Binding(ctx);
+            PanelController_Pause.Binding(ctx);
+            PanelController_LevelSelect.Binding(ctx);
+            PanelController_Settings.Binding(ctx);
         }
 
         // ==== 应用焦点 / 退出 ====

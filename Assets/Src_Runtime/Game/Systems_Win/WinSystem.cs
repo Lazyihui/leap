@@ -24,7 +24,7 @@ namespace WJ.Systems_Win {
 
             yield return null; // 留一帧给动效
 
-            // TODO: Phase 12 — PanelController_Win.Open(ctx)
+            PanelController_Win.Open(ctx);
         }
 
         // 用本局 currentHeight 更新全局最高分和当前关卡最高分

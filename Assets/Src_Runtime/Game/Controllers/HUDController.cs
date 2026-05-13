@@ -7,8 +7,7 @@ namespace WJ.Controllers {
         public static void Tick(GameContext ctx) {
             float currentHeight = ctx.gameEntity.state.currentHeight;
             int bestScore = ctx.userEntity.scoreComponent.bestScoreGlobal;
-
-            // TODO: Phase 12 — PanelController_HUD.Refresh(ctx, currentHeight, bestScore)
+            PanelController_HUD.Refresh(ctx, currentHeight, bestScore);
         }
     }
 }
