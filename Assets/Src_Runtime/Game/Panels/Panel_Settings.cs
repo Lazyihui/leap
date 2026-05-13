@@ -5,7 +5,9 @@ using UnityEngine.UI;
 namespace WJ {
 
     // 设置面板：控制 BGM/音效/震动开关，以及关闭按钮
-    public class Panel_Settings : MonoBehaviour {
+    public class Panel_Settings : MonoBehaviour, IPanelAsset {
+
+        public PanelType Type => PanelType.Settings;
 
         [SerializeField] Toggle toggle_bgm;     // BGM 开关
         [SerializeField] Toggle toggle_sfx;     // 音效开关
@@ -20,7 +22,7 @@ namespace WJ {
         public Action<bool> OnVibrateToggle;
         public Action OnCloseHandle;
 
-        // 初始化：绑定控件，初始隐藏（由 ClientMain.Start 调用一次）
+        // 初始化：绑定控件（由 UIManager 首次打开时调用一次）
         public void Ctor() {
             canvasGroup = GetComponent<CanvasGroup>();
 
@@ -36,8 +38,9 @@ namespace WJ {
             btn_close.onClick.AddListener(() => {
                 OnCloseHandle?.Invoke();
             });
+        }
 
-            Hide();
+        public void Init() {
         }
 
         public void Show() {

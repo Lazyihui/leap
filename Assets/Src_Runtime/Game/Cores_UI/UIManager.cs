@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace WJ {
 
+    // 这个Manager要TODO 不要context了
     public class UIManager : MonoBehaviour {
 
         UICoreContext ctx;

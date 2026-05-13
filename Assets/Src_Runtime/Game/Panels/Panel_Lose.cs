@@ -6,7 +6,9 @@ using UnityEngine.UI;
 namespace WJ {
 
     // 死亡面板：展示本局分数，提供重试/复活/返回主菜单三个出口
-    public class Panel_Lose : MonoBehaviour {
+    public class Panel_Lose : MonoBehaviour, IPanelAsset {
+
+        public PanelType Type => PanelType.Lose;
 
         [SerializeField] TextMeshProUGUI txt_score; // 本局最终高度分
         [SerializeField] Button btn_retry;          // 直接重试当前关
@@ -20,7 +22,7 @@ namespace WJ {
         public Action OnReviveHandle;
         public Action OnHomeHandle;
 
-        // 初始化：绑定按钮，初始隐藏（由 ClientMain.Start 调用一次）
+        // 初始化：绑定按钮（由 UIManager 首次打开时调用一次）
         public void Ctor() {
             canvasGroup = GetComponent<CanvasGroup>();
 
@@ -33,8 +35,9 @@ namespace WJ {
             btn_home.onClick.AddListener(() => {
                 OnHomeHandle?.Invoke();
             });
+        }
 
-            Hide();
+        public void Init() {
         }
 
         public void Show() {

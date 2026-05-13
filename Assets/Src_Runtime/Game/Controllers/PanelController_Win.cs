@@ -6,25 +6,27 @@ namespace WJ.Controllers {
     public static class PanelController_Win {
 
         public static void Open(GameContext ctx) {
+            PanelOpenResult res = ctx.uiManager.P_TryOpen<Panel_Win>(PanelType.Win, UIRootLevel.SuperTop, out var panel);
+            if (res == PanelOpenResult.FirstOpen) {
+                panel.Ctor();
+                panel.OnNextLevelHandle = () => {
+                    ctx.events_Win.OnNextLevelHandle?.Invoke();
+                };
+                panel.OnHomeHandle = () => {
+                    ctx.events_Win.OnHomeHandle?.Invoke();
+                };
+            }
             int score = Mathf.RoundToInt(ctx.gameEntity.state.currentHeight);
-            ctx.panel_Win.Refresh(score);
-            ctx.panel_Win.Show();
+            panel.Init();
+            panel.Refresh(score);
+            panel.Show();
         }
 
         public static void Close(GameContext ctx) {
-            ctx.panel_Win.Hide();
-        }
-
-        // 将面板按钮回调接入事件系统（由 ClientMain.BindingEvents 调用一次）
-        public static void Binding(GameContext ctx) {
-            var panel = ctx.panel_Win;
-
-            panel.OnNextLevelHandle = () => {
-                ctx.events_Win.OnNextLevelHandle?.Invoke();
-            };
-            panel.OnHomeHandle = () => {
-                ctx.events_Win.OnHomeHandle?.Invoke();
-            };
+            bool has = ctx.uiManager.P_TryGet<Panel_Win>(PanelType.Win, out var panel);
+            if (has) {
+                panel.Hide();
+            }
         }
     }
 }

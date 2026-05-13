@@ -23,8 +23,50 @@ MonoBehaviour:
     m_SerializedLabels:
     - Entity
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34c6d0b0cb01bd242bd22e76beff17bf
+    m_Address: Panel_Win
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 453dfe1bc1d38a143ab23dffcef3c408
     m_Address: Panel_MainMenu
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba5ee07b334863740b64c9c0448e50f3
+    m_Address: Panel_Pause
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2b079488258a224a8ea7ad7e3f7137f
+    m_Address: Panel_Settings
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5d50724fe9f1af4484a88059172136e
+    m_Address: Panel_Busy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf99186579702974b8c65a0b0e9abece
+    m_Address: Panel_LevelSelect
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8070571c26aae341840d0b2d5ec8b32
+    m_Address: Panel_HUD
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Panel
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6cad7b3bc9851f418db2f3e77be03a0
+    m_Address: Panel_Lose
     m_ReadOnly: 0
     m_SerializedLabels:
     - Panel

@@ -6,7 +6,9 @@ using UnityEngine.UI;
 namespace WJ {
 
     // 游戏内 HUD 面板：实时高度/历史最高分显示 + 暂停按钮
-    public class Panel_HUD : MonoBehaviour {
+    public class Panel_HUD : MonoBehaviour, IPanelAsset {
+
+        public PanelType Type => PanelType.HUD;
 
         [SerializeField] TextMeshProUGUI txt_currentHeight; // 本局当前高度
         [SerializeField] TextMeshProUGUI txt_bestScore;     // 历史最高分
@@ -17,15 +19,16 @@ namespace WJ {
         // PanelController_HUD 赋值的回调
         public Action OnPauseHandle;
 
-        // 初始化：绑定按钮，初始隐藏（由 ClientMain.Start 调用一次）
+        // 初始化：绑定按钮（由 UIManager 首次打开时调用一次）
         public void Ctor() {
             canvasGroup = GetComponent<CanvasGroup>();
 
             btn_pause.onClick.AddListener(() => {
                 OnPauseHandle?.Invoke();
             });
+        }
 
-            Hide();
+        public void Init() {
         }
 
         public void Show() {

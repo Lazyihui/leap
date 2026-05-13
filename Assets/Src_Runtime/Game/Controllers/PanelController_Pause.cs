@@ -4,23 +4,25 @@ namespace WJ.Controllers {
     public static class PanelController_Pause {
 
         public static void Open(GameContext ctx) {
-            ctx.panel_Pause.Show();
+            PanelOpenResult res = ctx.uiManager.P_TryOpen<Panel_Pause>(PanelType.Pause, UIRootLevel.SuperTop, out var panel);
+            if (res == PanelOpenResult.FirstOpen) {
+                panel.Ctor();
+                panel.OnResumeHandle = () => {
+                    ctx.events_Pause.OnResumeHandle?.Invoke();
+                };
+                panel.OnExitHandle = () => {
+                    ctx.events_Pause.OnExitHandle?.Invoke();
+                };
+            }
+            panel.Init();
+            panel.Show();
         }
 
         public static void Close(GameContext ctx) {
-            ctx.panel_Pause.Hide();
-        }
-
-        // 将面板按钮回调接入事件系统（由 ClientMain.BindingEvents 调用一次）
-        public static void Binding(GameContext ctx) {
-            var panel = ctx.panel_Pause;
-
-            panel.OnResumeHandle = () => {
-                ctx.events_Pause.OnResumeHandle?.Invoke();
-            };
-            panel.OnExitHandle = () => {
-                ctx.events_Pause.OnExitHandle?.Invoke();
-            };
+            bool has = ctx.uiManager.P_TryGet<Panel_Pause>(PanelType.Pause, out var panel);
+            if (has) {
+                panel.Hide();
+            }
         }
     }
 }

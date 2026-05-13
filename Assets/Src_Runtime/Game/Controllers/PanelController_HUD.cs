@@ -4,20 +4,30 @@ namespace WJ.Controllers {
     public static class PanelController_HUD {
 
         public static void Open(GameContext ctx) {
-            ctx.panel_HUD.Show();
+            PanelOpenResult res = ctx.uiManager.P_TryOpen<Panel_HUD>(PanelType.HUD, UIRootLevel.Middle, out var panel);
+            if (res == PanelOpenResult.FirstOpen) {
+                panel.Ctor();
+                panel.OnPauseHandle = () => {
+                    ctx.events_Game.OnPauseHandle?.Invoke();
+                };
+            }
+            panel.Init();
+            panel.Show();
         }
 
         public static void Close(GameContext ctx) {
-            ctx.panel_HUD.Hide();
+            bool has = ctx.uiManager.P_TryGet<Panel_HUD>(PanelType.HUD, out var panel);
+            if (has) {
+                panel.Hide();
+            }
         }
 
         // 刷新高度/最高分显示（由 HUDController.Tick 每帧调用）
         public static void Refresh(GameContext ctx, float currentHeight, int bestScore) {
-            ctx.panel_HUD.Refresh(currentHeight, bestScore);
-        }
-
-        // 将面板按钮回调接入事件系统（由 ClientMain.BindingEvents 调用一次）
-        public static void Binding(GameContext ctx) {
+            bool has = ctx.uiManager.P_TryGet<Panel_HUD>(PanelType.HUD, out var panel);
+            if (has) {
+                panel.Refresh(currentHeight, bestScore);
+            }
         }
     }
 }

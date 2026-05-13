@@ -43,16 +43,6 @@ namespace WJ {
         public PauseSystemEvents events_Pause;             // 暂停菜单（继续/退出）
         public LevelSelectSystemEvents events_LevelSelect; // 关卡选择（选中关卡）
 
-        // ==== Panel ====
-        public Panel_MainMenu panel_MainMenu;
-        public Panel_HUD panel_HUD;
-        public Panel_Lose panel_Lose;
-        public Panel_Win panel_Win;
-        public Panel_Pause panel_Pause;
-        public Panel_LevelSelect panel_LevelSelect;
-        public Panel_Settings panel_Settings;
-        public Panel_Busy panel_Busy;
-
         // ==== Unity Engine ====
         public Camera mainCamera;          // 主摄像机
         public MonoBehaviour runner;       // 协程宿主（ClientMain 本身）

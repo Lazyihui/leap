@@ -6,31 +6,32 @@ namespace WJ.Controllers {
     public static class PanelController_Lose {
 
         public static void Open(GameContext ctx) {
+            PanelOpenResult res = ctx.uiManager.P_TryOpen<Panel_Lose>(PanelType.Lose, UIRootLevel.SuperTop, out var panel);
+            if (res == PanelOpenResult.FirstOpen) {
+                panel.Ctor();
+                panel.OnRetryHandle = () => {
+                    ctx.events_Lose.OnRetryHandle?.Invoke();
+                };
+                panel.OnReviveHandle = () => {
+                    ctx.events_Lose.OnReviveHandle?.Invoke();
+                };
+                panel.OnHomeHandle = () => {
+                    ctx.events_Lose.OnHomeHandle?.Invoke();
+                };
+            }
             int score = Mathf.RoundToInt(ctx.gameEntity.state.currentHeight);
             bool canRevive = !ctx.gameEntity.state.hasRevived;
-
-            ctx.panel_Lose.Refresh(score);
-            ctx.panel_Lose.SetReviveInteractable(canRevive);
-            ctx.panel_Lose.Show();
+            panel.Init();
+            panel.Refresh(score);
+            panel.SetReviveInteractable(canRevive);
+            panel.Show();
         }
 
         public static void Close(GameContext ctx) {
-            ctx.panel_Lose.Hide();
-        }
-
-        // 将面板按钮回调接入事件系统（由 ClientMain.BindingEvents 调用一次）
-        public static void Binding(GameContext ctx) {
-            var panel = ctx.panel_Lose;
-
-            panel.OnRetryHandle = () => {
-                ctx.events_Lose.OnRetryHandle?.Invoke();
-            };
-            panel.OnReviveHandle = () => {
-                ctx.events_Lose.OnReviveHandle?.Invoke();
-            };
-            panel.OnHomeHandle = () => {
-                ctx.events_Lose.OnHomeHandle?.Invoke();
-            };
+            bool has = ctx.uiManager.P_TryGet<Panel_Lose>(PanelType.Lose, out var panel);
+            if (has) {
+                panel.Hide();
+            }
         }
     }
 }

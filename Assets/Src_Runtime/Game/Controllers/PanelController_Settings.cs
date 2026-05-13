@@ -4,34 +4,36 @@ namespace WJ.Controllers {
     public static class PanelController_Settings {
 
         public static void Open(GameContext ctx) {
+            PanelOpenResult res = ctx.uiManager.P_TryOpen<Panel_Settings>(PanelType.Settings, UIRootLevel.SuperTop, out var panel);
+            if (res == PanelOpenResult.FirstOpen) {
+                panel.Ctor();
+                panel.OnBgmToggle = (isOn) => {
+                    ctx.userEntity.settingComponent.bgmOn = isOn;
+                    // TODO: Phase 13 — AudioManager.SetBgmEnabled(isOn)
+                };
+                panel.OnSfxToggle = (isOn) => {
+                    ctx.userEntity.settingComponent.sfxOn = isOn;
+                    // TODO: Phase 13 — AudioManager.SetSfxEnabled(isOn)
+                };
+                panel.OnVibrateToggle = (isOn) => {
+                    ctx.userEntity.settingComponent.vibrateOn = isOn;
+                };
+                panel.OnCloseHandle = () => {
+                    // 关闭设置，重新显示主菜单
+                    Close(ctx);
+                };
+            }
             var setting = ctx.userEntity.settingComponent;
-            ctx.panel_Settings.Refresh(setting.bgmOn, setting.sfxOn, setting.vibrateOn);
-            ctx.panel_Settings.Show();
+            panel.Init();
+            panel.Refresh(setting.bgmOn, setting.sfxOn, setting.vibrateOn);
+            panel.Show();
         }
 
         public static void Close(GameContext ctx) {
-            ctx.panel_Settings.Hide();
-        }
-
-        // 将面板控件回调接入业务逻辑（由 ClientMain.BindingEvents 调用一次）
-        public static void Binding(GameContext ctx) {
-            var panel = ctx.panel_Settings;
-
-            panel.OnBgmToggle = (isOn) => {
-                ctx.userEntity.settingComponent.bgmOn = isOn;
-                // TODO: Phase 13 — AudioManager.SetBgmEnabled(isOn)
-            };
-            panel.OnSfxToggle = (isOn) => {
-                ctx.userEntity.settingComponent.sfxOn = isOn;
-                // TODO: Phase 13 — AudioManager.SetSfxEnabled(isOn)
-            };
-            panel.OnVibrateToggle = (isOn) => {
-                ctx.userEntity.settingComponent.vibrateOn = isOn;
-            };
-            panel.OnCloseHandle = () => {
-                // 关闭设置，重新显示主菜单
-                Close(ctx);
-            };
+            bool has = ctx.uiManager.P_TryGet<Panel_Settings>(PanelType.Settings, out var panel);
+            if (has) {
+                panel.Hide();
+            }
         }
     }
 }
