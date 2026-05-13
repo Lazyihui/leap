@@ -142,24 +142,24 @@
 
 ## Phase 8 — SystemEvents & SystemState（纯数据）
 
-- [ ] `Systems_Game/GameSystemEvents.cs` — `OnJumpHandle`、`OnLoseHandle`、`OnWinHandle`、`OnPauseHandle`
-- [ ] `Systems_Home/HomeSystemEvents.cs` — `OnStartHandle`、`OnLevelSelectHandle`
-- [ ] `Systems_Lose/LoseSystemEvents.cs` — `OnRetryHandle`、`OnReviveHandle`、`OnHomeHandle`
-- [ ] `Systems_Win/WinSystemEvents.cs` — `OnNextLevelHandle`、`OnHomeHandle`
-- [ ] `Systems_Pause/PauseSystemEvents.cs` — `OnResumeHandle`、`OnExitHandle`
-- [ ] `Systems_LevelSelect/LevelSelectSystemEvents.cs` — `OnSelectHandle`
+- [x] `Systems_Game/GameSystemEvents.cs` — `OnJumpHandle`、`OnLoseHandle`、`OnWinHandle`、`OnPauseHandle`
+- [x] `Systems_Home/HomeSystemEvents.cs` — `OnStartHandle`、`OnLevelSelectHandle`
+- [x] `Systems_Lose/LoseSystemEvents.cs` — `OnRetryHandle`、`OnReviveHandle`、`OnHomeHandle`
+- [x] `Systems_Win/WinSystemEvents.cs` — `OnNextLevelHandle`、`OnHomeHandle`
+- [x] `Systems_Pause/PauseSystemEvents.cs` — `OnResumeHandle`、`OnExitHandle`
+- [x] `Systems_LevelSelect/LevelSelectSystemEvents.cs` — `OnSelectHandle`
 
 ---
 
 ## Phase 9 — System 层（业务系统）
 
-- [ ] `Systems_Game/GameSystem.cs` — `NewLevelIE` / `RetryLevel` / `NextLevelIE` / `ExitLevel` / `Resume` / `Pause`
-- [ ] `Systems_Home/HomeSystem.cs` — `Open` / `Close`，打开主菜单面板、BGM 控制
-- [ ] `Systems_Lose/LoseSystem.cs` — `OpenCo(ctx)` 协程，死亡停顿 + 打开 Panel_Lose
-- [ ] `Systems_Win/WinSystem.cs` — `OpenCo(ctx)` 协程，通关结算 + 打开 Panel_Win
-- [ ] `Systems_Pause/PauseSystem.cs` — `Open` / `Close`
-- [ ] `Systems_Revive/ReviveSystem.cs` — `TryReviveIE(ctx)` 协程，广告 → 重置 → 复活
-- [ ] `Systems_LevelSelect/LevelSelectSystem.cs` — `Open` / `Close`
+- [x] `Systems_Game/GameSystem.cs` — `NewLevelIE` / `RetryLevel` / `NextLevelIE` / `ExitLevel` / `Resume` / `Pause`
+- [x] `Systems_Home/HomeSystem.cs` — `Open` / `Close`，打开主菜单面板、BGM 控制
+- [x] `Systems_Lose/LoseSystem.cs` — `OpenCo(ctx)` 协程，死亡停顿 + 打开 Panel_Lose
+- [x] `Systems_Win/WinSystem.cs` — `OpenCo(ctx)` 协程，通关结算 + 打开 Panel_Win
+- [x] `Systems_Pause/PauseSystem.cs` — `Open` / `Close`
+- [x] `Systems_Revive/ReviveSystem.cs` — `TryReviveIE(ctx)` 协程，广告 → 重置 → 复活
+- [x] `Systems_LevelSelect/LevelSelectSystem.cs` — `Open` / `Close`
 
 ---
 

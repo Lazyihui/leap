@@ -37,6 +37,7 @@ namespace WJ {
         public LevelSelectSystemEvents events_LevelSelect; // 关卡选择事件（选中关卡）
 
         // ---- Unity 组件 ----
-        public Camera mainCamera; // 主摄像机
+        public Camera mainCamera;          // 主摄像机
+        public MonoBehaviour runner;       // 协程宿主，由 ClientMain 在 Start 中赋值
     }
 }
