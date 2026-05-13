@@ -209,9 +209,9 @@
 
 ## Phase 13 — WJ.Editor 工具
 
-- [ ] `Src_Editor/WJ.Editor.asmdef` — 已在 Phase 1 创建
-- [ ] `LevelEditor/LevelEditorWindow.cs` — 关卡配置可视化编辑窗口（EditorWindow）
-- [ ] `ConfigEditor/GameConfigEditorWindow.cs` — GameConfigSO 数值编辑工具
+- [x] `Src_Editor/WJ.Editor.asmdef` — 已在 Phase 1 创建
+- [x] `LevelEditor/LevelEditorWindow.cs` — 关卡配置可视化编辑窗口（EditorWindow）
+- [x] `ConfigEditor/GameConfigEditorWindow.cs` — GameConfigSO 数值编辑工具
 
 ---
 
