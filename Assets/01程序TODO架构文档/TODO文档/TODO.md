@@ -79,14 +79,14 @@
 ## Phase 5 — Pool & Repository & Domain
 
 ### 5.1 平台
-- [ ] `Entities/PlatformPool.cs` — 基于 Queue 的对象池，持有 4 种类型预制体
-- [ ] `Entities/PlatformRepository.cs` — 运行时平台列表管理（Add / Remove / GetAll / GetHighest）
-- [ ] `Domains/PlatformDomain.cs` — `Spawn(type, side, worldY)` / `Unspawn(entity)`
+- [x] `Entities/PlatformPool.cs` — 基于 Queue 的对象池，持有 4 种类型预制体
+- [x] `Entities/PlatformRepository.cs` — 运行时平台列表管理（Add / Remove / GetAll / GetHighest）
+- [x] `Domains/PlatformDomain.cs` — `Spawn(type, side, worldY)` / `Unspawn(entity)`
 
 ### 5.2 障碍物
-- [ ] `Entities/ObstaclePool.cs` — 障碍物对象池
-- [ ] `Entities/ObstacleRepository.cs` — 运行时障碍物列表管理
-- [ ] `Domains/ObstacleDomain.cs` — `Spawn(type, platform)` / `Unspawn(entity)`
+- [x] `Entities/ObstaclePool.cs` — 障碍物对象池
+- [x] `Entities/ObstacleRepository.cs` — 运行时障碍物列表管理
+- [x] `Domains/ObstacleDomain.cs` — `Spawn(type, platform)` / `Unspawn(entity)`
 
 ---
 
