@@ -7,19 +7,18 @@ namespace WJ {
     public class PlatformPool {
 
         // 4 种平台类型的预制体，索引与 (int)PlatformType 对齐
-        PlatformEntity[] _prefabs;
-        Dictionary<PlatformType, Queue<PlatformEntity>> _buckets;
+        readonly PlatformEntity[] prefabs;
+        readonly Dictionary<PlatformType, Queue<PlatformEntity>> buckets = new Dictionary<PlatformType, Queue<PlatformEntity>>();
 
         public PlatformPool(PlatformEntity[] prefabs) {
-            _prefabs = prefabs;
-            _buckets = new Dictionary<PlatformType, Queue<PlatformEntity>>();
+            this.prefabs = prefabs;
         }
 
         // 从对应类型的桶取出实体；池空时实例化新对象
         public PlatformEntity Get(PlatformType type) {
-            if (!_buckets.TryGetValue(type, out Queue<PlatformEntity> bucket)) {
+            if (!buckets.TryGetValue(type, out Queue<PlatformEntity> bucket)) {
                 bucket = new Queue<PlatformEntity>();
-                _buckets[type] = bucket;
+                buckets[type] = bucket;
             }
 
             if (bucket.Count > 0) {
@@ -28,12 +27,12 @@ namespace WJ {
 
             // 池中无空闲，按类型实例化新预制体
             int index = (int)type;
-            if (index < 0 || index >= _prefabs.Length || _prefabs[index] == null) {
+            if (index < 0 || index >= prefabs.Length || prefabs[index] == null) {
                 Debug.LogError($"PlatformPool.Get 失败: 未配置 PlatformType={type} 的预制体");
                 return null;
             }
 
-            PlatformEntity entity = GameObject.Instantiate(_prefabs[index]);
+            PlatformEntity entity = GameObject.Instantiate(prefabs[index]);
             entity.Ctor();
             return entity;
         }
@@ -45,9 +44,9 @@ namespace WJ {
                 return;
             }
 
-            if (!_buckets.TryGetValue(entity.platformType, out Queue<PlatformEntity> bucket)) {
+            if (!buckets.TryGetValue(entity.platformType, out Queue<PlatformEntity> bucket)) {
                 bucket = new Queue<PlatformEntity>();
-                _buckets[entity.platformType] = bucket;
+                buckets[entity.platformType] = bucket;
             }
 
             bucket.Enqueue(entity);

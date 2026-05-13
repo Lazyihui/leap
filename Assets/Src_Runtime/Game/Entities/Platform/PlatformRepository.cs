@@ -6,7 +6,7 @@ namespace WJ {
     // 运行时活跃平台登记表
     public class PlatformRepository {
 
-        List<PlatformEntity> _list = new List<PlatformEntity>();
+        List<PlatformEntity> list = new List<PlatformEntity>();
 
         public void Add(PlatformEntity entity) {
             if (entity == null) {
@@ -14,7 +14,7 @@ namespace WJ {
                 return;
             }
 
-            _list.Add(entity);
+            list.Add(entity);
         }
 
         public void Remove(PlatformEntity entity) {
@@ -23,24 +23,24 @@ namespace WJ {
                 return;
             }
 
-            _list.Remove(entity);
+            list.Remove(entity);
         }
 
         // 返回当前所有活跃平台（直接暴露内部列表，调用方不要修改）
         public List<PlatformEntity> GetAll() {
-            return _list;
+            return list;
         }
 
         // 返回 worldY 最高的平台，供生成系统计算下一个平台位置
         public PlatformEntity GetHighest() {
-            if (_list.Count == 0) {
+            if (list.Count == 0) {
                 return null;
             }
 
-            PlatformEntity highest = _list[0];
-            for (int i = 1; i < _list.Count; i++) {
-                if (_list[i].worldY > highest.worldY) {
-                    highest = _list[i];
+            PlatformEntity highest = list[0];
+            for (int i = 1; i < list.Count; i++) {
+                if (list[i].worldY > highest.worldY) {
+                    highest = list[i];
                 }
             }
 

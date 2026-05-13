@@ -7,19 +7,18 @@ namespace WJ {
     public class ObstaclePool {
 
         // 3 种障碍物类型的预制体，索引与 (int)ObstacleType 对齐
-        ObstacleEntity[] _prefabs;
-        Dictionary<ObstacleType, Queue<ObstacleEntity>> _buckets;
+        readonly ObstacleEntity[] prefabs;
+        readonly Dictionary<ObstacleType, Queue<ObstacleEntity>> buckets = new Dictionary<ObstacleType, Queue<ObstacleEntity>>();
 
         public ObstaclePool(ObstacleEntity[] prefabs) {
-            _prefabs = prefabs;
-            _buckets = new Dictionary<ObstacleType, Queue<ObstacleEntity>>();
+            this.prefabs = prefabs;
         }
 
         // 从对应类型的桶取出实体；池空时实例化新对象
         public ObstacleEntity Get(ObstacleType type) {
-            if (!_buckets.TryGetValue(type, out Queue<ObstacleEntity> bucket)) {
+            if (!buckets.TryGetValue(type, out Queue<ObstacleEntity> bucket)) {
                 bucket = new Queue<ObstacleEntity>();
-                _buckets[type] = bucket;
+                buckets[type] = bucket;
             }
 
             if (bucket.Count > 0) {
@@ -28,12 +27,12 @@ namespace WJ {
 
             // 池中无空闲，按类型实例化新预制体
             int index = (int)type;
-            if (index < 0 || index >= _prefabs.Length || _prefabs[index] == null) {
+            if (index < 0 || index >= prefabs.Length || prefabs[index] == null) {
                 Debug.LogError($"ObstaclePool.Get 失败: 未配置 ObstacleType={type} 的预制体");
                 return null;
             }
 
-            ObstacleEntity entity = GameObject.Instantiate(_prefabs[index]);
+            ObstacleEntity entity = GameObject.Instantiate(prefabs[index]);
             entity.Ctor();
             return entity;
         }
@@ -45,9 +44,9 @@ namespace WJ {
                 return;
             }
 
-            if (!_buckets.TryGetValue(entity.obstacleType, out Queue<ObstacleEntity> bucket)) {
+            if (!buckets.TryGetValue(entity.obstacleType, out Queue<ObstacleEntity> bucket)) {
                 bucket = new Queue<ObstacleEntity>();
-                _buckets[entity.obstacleType] = bucket;
+                buckets[entity.obstacleType] = bucket;
             }
 
             bucket.Enqueue(entity);

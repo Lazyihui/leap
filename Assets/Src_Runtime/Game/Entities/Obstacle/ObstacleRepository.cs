@@ -6,7 +6,7 @@ namespace WJ {
     // 运行时活跃障碍物登记表
     public class ObstacleRepository {
 
-        List<ObstacleEntity> _list = new List<ObstacleEntity>();
+        List<ObstacleEntity> list = new List<ObstacleEntity>();
 
         public void Add(ObstacleEntity entity) {
             if (entity == null) {
@@ -14,7 +14,7 @@ namespace WJ {
                 return;
             }
 
-            _list.Add(entity);
+            list.Add(entity);
         }
 
         public void Remove(ObstacleEntity entity) {
@@ -23,12 +23,12 @@ namespace WJ {
                 return;
             }
 
-            _list.Remove(entity);
+            list.Remove(entity);
         }
 
         // 返回当前所有活跃障碍物（调用方不要修改此列表）
         public List<ObstacleEntity> GetAll() {
-            return _list;
+            return list;
         }
     }
 }
