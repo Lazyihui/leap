@@ -39,7 +39,7 @@ namespace WJ.Editor {
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("[Phase14] 全部资产创建完成！");
+            Debug.Log("[Phase14] All assets created!");
         }
 
         // ================================================================
@@ -366,7 +366,7 @@ namespace WJ.Editor {
             if (prop != null) {
                 prop.objectReferenceValue = value;
             } else {
-                Debug.LogWarning($"[Phase14] 找不到字段: {fieldName}");
+                Debug.LogWarning($"[Phase14] Field not found: {fieldName}");
             }
         }
 
@@ -379,9 +379,9 @@ namespace WJ.Editor {
             var root = CreatePanelRoot("Panel_MainMenu");
             var panel = root.AddComponent<Panel_MainMenu>();
 
-            var btnStart = CreateButton(root, "btn_start", "开始");
-            var btnLevel = CreateButton(root, "btn_levelSelect", "关卡");
-            var btnSettings = CreateButton(root, "btn_settings", "设置");
+            var btnStart = CreateButton(root, "btn_start", "Start");
+            var btnLevel = CreateButton(root, "btn_levelSelect", "Levels");
+            var btnSettings = CreateButton(root, "btn_settings", "Settings");
 
             // 错开按钮位置
             btnStart.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 80);
@@ -409,8 +409,8 @@ namespace WJ.Editor {
             var panel = root.AddComponent<Panel_HUD>();
 
             var txtCurrent = CreateTMP(root, "txt_currentHeight", "0 m");
-            var txtBest = CreateTMP(root, "txt_bestScore", "最高: 0");
-            var btnPause = CreateButton(root, "btn_pause", "暂停");
+            var txtBest = CreateTMP(root, "txt_bestScore", "Best: 0");
+            var btnPause = CreateButton(root, "btn_pause", "Pause");
 
             txtCurrent.GetComponent<RectTransform>().anchoredPosition = new Vector2(-120, 0);
             txtBest.GetComponent<RectTransform>().anchoredPosition = new Vector2(120, 0);
@@ -437,9 +437,9 @@ namespace WJ.Editor {
             var panel = root.AddComponent<Panel_Lose>();
 
             var txtScore = CreateTMP(root, "txt_score", "0 m");
-            var btnRetry = CreateButton(root, "btn_retry", "重试");
-            var btnRevive = CreateButton(root, "btn_revive", "复活");
-            var btnHome = CreateButton(root, "btn_home", "主菜单");
+            var btnRetry = CreateButton(root, "btn_retry", "Retry");
+            var btnRevive = CreateButton(root, "btn_revive", "Revive");
+            var btnHome = CreateButton(root, "btn_home", "Home");
 
             txtScore.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 120);
             btnRetry.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 40);
@@ -468,8 +468,8 @@ namespace WJ.Editor {
             var panel = root.AddComponent<Panel_Win>();
 
             var txtScore = CreateTMP(root, "txt_score", "0 m");
-            var btnNext = CreateButton(root, "btn_nextLevel", "下一关");
-            var btnHome = CreateButton(root, "btn_home", "主菜单");
+            var btnNext = CreateButton(root, "btn_nextLevel", "Next");
+            var btnHome = CreateButton(root, "btn_home", "Home");
 
             txtScore.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 80);
             btnNext.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -20);
@@ -495,8 +495,8 @@ namespace WJ.Editor {
             var root = CreatePanelRoot("Panel_Pause");
             var panel = root.AddComponent<Panel_Pause>();
 
-            var btnResume = CreateButton(root, "btn_resume", "继续");
-            var btnExit = CreateButton(root, "btn_exit", "退出");
+            var btnResume = CreateButton(root, "btn_resume", "Resume");
+            var btnExit = CreateButton(root, "btn_exit", "Exit");
 
             btnResume.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 40);
             btnExit.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -40);
@@ -520,7 +520,7 @@ namespace WJ.Editor {
             var root = CreatePanelRoot("Panel_LevelSelect");
             var panel = root.AddComponent<Panel_LevelSelect>();
 
-            var btnClose = CreateButton(root, "btn_close", "关闭");
+            var btnClose = CreateButton(root, "btn_close", "Close");
             btnClose.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -200);
 
             // 关卡网格容器（空节点，Runtime 动态生成按钮）
@@ -551,10 +551,10 @@ namespace WJ.Editor {
             var root = CreatePanelRoot("Panel_Settings");
             var panel = root.AddComponent<Panel_Settings>();
 
-            var togBgm = CreateToggle(root, "toggle_bgm", "背景音乐");
-            var togSfx = CreateToggle(root, "toggle_sfx", "音效");
-            var togVibrate = CreateToggle(root, "toggle_vibrate", "震动");
-            var btnClose = CreateButton(root, "btn_close", "关闭");
+            var togBgm = CreateToggle(root, "toggle_bgm", "BGM");
+            var togSfx = CreateToggle(root, "toggle_sfx", "SFX");
+            var togVibrate = CreateToggle(root, "toggle_vibrate", "Vibrate");
+            var btnClose = CreateButton(root, "btn_close", "Close");
 
             togBgm.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 80);
             togSfx.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 20);
@@ -746,7 +746,7 @@ namespace WJ.Editor {
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
             if (prefab == null) {
-                Debug.LogWarning($"[Phase14] 找不到面板预制体: {prefabPath}");
+                Debug.LogWarning($"[Phase14] Panel prefab not found: {prefabPath}");
                 return null;
             }
 
