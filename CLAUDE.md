@@ -146,8 +146,6 @@ WJ.Editor → WJ.Game + WJ.Common
 └──────────────────────────────────────────────────┘
 ```
 
----
-
 ## 六、代码风格约定（强制）
 
 ### 6.1 控制语句必须加大括号
@@ -164,14 +162,14 @@ if (condition) return true;
 ### 6.2 禁止三元表达式赋值布尔值
 ```csharp
 // 正确
-if (player.isAlive) {
-    btn.interactable = true;  // 玩家存活，按钮可点击
+if (piece.isAlive) {
+    btn.interactable = true;  // piece 存活，按钮可点击
 } else {
-    btn.interactable = false; // 玩家死亡，按钮不可点击
+    btn.interactable = false; // piece 已消除，按钮不可点击
 }
 
 // 错误（禁止）
-btn.interactable = player.isAlive;
+btn.interactable = piece.isAlive;
 ```
 
 ### 6.3 Lambda 必须使用块形式
@@ -189,19 +187,59 @@ panel.OnHandle = () => DoSomething();
 ```csharp
 // 正确
 int count;
-if (config != null) {
-    count = config.platformCount; // 有配置，取平台数
+if (levelSO != null) {
+    count = levelSO.pieces.Length; // 有配置，取关卡棋子数
 } else {
     count = 0; // 无配置，默认0
 }
 
 // 错误（禁止）
-int count = config != null ? config.platformCount : 0;
+int count = levelSO != null ? levelSO.pieces.Length : 0;
 ```
 
-### 6.5 注释使用中文
+### 6.5 禁止隐式依赖判断
+```csharp
+// 正确
+public bool CanFire(PieceEntity piece) {
+    return !HasBlockingPiece(piece); // 语义明确
+}
 
----
+// 错误（禁止）：用查找结果 null 隐式表达业务判断
+public bool CanFire(PieceEntity piece) {
+    return GetBlocker(piece) == null;
+}
+```
+
+### 6.6 注释使用中文
+
+### 6.7 字段初始化必须放在构造函数中，禁止内联初始化
+```csharp
+// 正确
+public class PanelRepository {
+    Dictionary<Type, MonoBehaviour> _panels;
+
+    public PanelRepository() {
+        _panels = new Dictionary<Type, MonoBehaviour>(); // 在构造函数里初始化
+    }
+}
+
+// 错误（禁止）
+public class PanelRepository {
+    Dictionary<Type, MonoBehaviour> _panels = new Dictionary<Type, MonoBehaviour>();
+}
+```
+
+### 6.8 Enum 规范：一个 enum 一个文件，每个枚举值必须加中文注释
+```csharp
+// 正确：PanelType.cs
+public enum PanelType {
+    Home,    // 主页面板
+    Win,     // 胜利结算面板
+}
+
+// 错误（禁止）：把 enum 塞进其他类文件里
+```
+
 
 ## 七、命名规范速查
 
