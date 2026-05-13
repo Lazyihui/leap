@@ -217,14 +217,14 @@
 
 ## Phase 14 — 场景 & 预制体 & 资源
 
-- [ ] 配置主场景 `Scene_Game.unity`（Camera / Canvas / ClientMain 挂载）
-- [ ] 创建 Player 预制体（Sprite + Collider + PlayerEntity）
-- [ ] 创建 4 种 Platform 预制体（PlatformEntity + Collider）
-- [ ] 创建 3 种 Obstacle 预制体（ObstacleEntity + Trigger）
-- [ ] 创建 Lava 预制体（LavaEntity + Sprite）
-- [ ] 创建所有 UI Panel 预制体（Addressables 配置）
-- [ ] 创建 `So_GameConfig` 资产并填写参考数值
-- [ ] 创建 `So_Level_1-1_Tutorial` 及后续关卡资产
+- [x] 配置主场景 `Scene_Game.unity`（Camera / Canvas / ClientMain 挂载）
+- [x] 创建 Player 预制体（Sprite + Collider + PlayerEntity）
+- [x] 创建 4 种 Platform 预制体（PlatformEntity + Collider）
+- [x] 创建 3 种 Obstacle 预制体（ObstacleEntity + Trigger）
+- [x] 创建 Lava 预制体（LavaEntity + Sprite）
+- [x] 创建所有 UI Panel 预制体（Addressables 配置）
+- [x] 创建 `So_GameConfig` 资产并填写参考数值
+- [x] 创建 `So_Level_1-1_Tutorial` 及后续关卡资产
 
 ---
 
