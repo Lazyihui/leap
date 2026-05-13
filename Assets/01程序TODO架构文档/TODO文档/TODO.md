@@ -93,19 +93,19 @@
 ## Phase 6 — Manager & Module（基础设施）
 
 ### 6.1 输入
-- [ ] `Modules_Input/InputModule.cs` — MonoBehaviour，封装 `IsTouchDown`、`IsTouchHeld`、`TouchPosition`
+- [x] `Modules_Input/InputModule.cs` — MonoBehaviour，封装 `IsTouchDown`、`IsTouchHeld`、`TouchPosition`
 
 ### 6.2 音频
-- [ ] `Manager_Audio/AudioManager.cs` — BGM 播放/淡入淡出、音效播放、岩浆临近渐强（`Tick` 接口）
+- [x] `Manager_Audio/AudioManager.cs` — BGM 播放/淡入淡出、音效播放、岩浆临近渐强（`Tick` 接口）
 
 ### 6.3 特效
-- [ ] `Manager_VFX/VFXManager.cs` — 粒子特效生命周期管理（跳跃/贴墙/死亡/通关），`Tick` 接口
+- [x] `Manager_VFX/VFXManager.cs` — 粒子特效生命周期管理（跳跃/贴墙/死亡/通关），`Tick` 接口
 
 ### 6.4 广告
-- [ ] `Manager_Ads/AdsManager.cs` — `ShowRewardedAd(onComplete, onFail)` 接口，`#if UNITY_WXGAME` 真实调用，否则 Mock 延迟后直接回调 `onComplete`
+- [x] `Manager_Ads/AdsManager.cs` — `ShowRewardedAd(onComplete, onFail)` 接口，`#if UNITY_WXGAME` 真实调用，否则 Mock 延迟后直接回调 `onComplete`
 
 ### 6.5 震动
-- [ ] `Manager_Vibrate/VibrateManager.cs` — `VibrateShort()` / `VibrateLong()`，`#if UNITY_WXGAME` 调用微信 SDK，否则空实现
+- [x] `Manager_Vibrate/VibrateManager.cs` — `VibrateShort()` / `VibrateLong()`，`#if UNITY_WXGAME` 调用微信 SDK，否则空实现
 
 ---
 
