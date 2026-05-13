@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cacba4117eefe2a46b29d716d634402f, type: 3}
+  m_Name: So_Level_1-1_Tutorial
+  m_EditorClassIdentifier: 
+  chapter: 1
+  levelIndex: 1
+  platformRules:
+  - {fileID: 11400000, guid: b2b96bb1a6187e342b813e137c22704a, type: 2}
+  - {fileID: 11400000, guid: 0c5eefaa8396f50439460bfc59d9fe5a, type: 2}
+  obstacleRules: []
+  lavaSpeedMultiplier: 0
+  totalPlatformCount: 20

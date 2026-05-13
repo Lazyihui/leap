@@ -1,0 +1,3 @@
+[submodule "Assets/Plugins/GameFunctions"]
+	path = Assets/Plugins/GameFunctions
+	url = git@github.com:GameArki/GameFunctions.git

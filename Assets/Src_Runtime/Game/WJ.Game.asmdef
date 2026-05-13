@@ -2,9 +2,10 @@
     "name": "WJ.Game",
     "rootNamespace": "WJ",
     "references": [
-        "WJ.Common",
         "Unity.InputSystem",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

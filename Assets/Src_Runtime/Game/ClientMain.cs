@@ -14,28 +14,7 @@ namespace WJ {
     // 游戏主入口：MonoBehaviour，负责构造依赖、绑定事件、驱动主循环
     public class ClientMain : MonoBehaviour {
 
-        // ==== Inspector 序列化引用（在 Scene_Game 中拖入）====
-        [SerializeField] InputModule inputModule;
-        [SerializeField] AdsManager adsManager;
-        [SerializeField] PlayerEntity playerEntity;
-        [SerializeField] LavaEntity lavaEntity;
-        [SerializeField] GameConfigSO gameConfig;
-
-        // 各类型平台预制体（索引与 PlatformType 枚举对齐：Solid/OneWay/Bouncy/Fade）
-        [SerializeField] PlatformEntity[] platformPrefabs;
-        // 各类型障碍物预制体（索引与 ObstacleType 枚举对齐：Spike/Moving/Flying）
-        [SerializeField] ObstacleEntity[] obstaclePrefabs;
-
-        // 所有 UI 面板（在 Scene_Game 中拖入）
-        [SerializeField] Panel_MainMenu panel_MainMenu;
-        [SerializeField] Panel_HUD panel_HUD;
-        [SerializeField] Panel_Lose panel_Lose;
-        [SerializeField] Panel_Win panel_Win;
-        [SerializeField] Panel_Pause panel_Pause;
-        [SerializeField] Panel_LevelSelect panel_LevelSelect;
-        [SerializeField] Panel_Settings panel_Settings;
-        [SerializeField] Panel_Busy panel_Busy;
-
+        // ==== Module ====
         GameContext ctx;
         bool isInit;
 
@@ -44,65 +23,6 @@ namespace WJ {
         void Start() {
             ctx = new GameContext();
 
-            // Step 1：实例化所有依赖
-            AudioManager audioManager = new AudioManager(transform);
-            VFXManager vfxManager = new VFXManager(transform);
-            VibrateManager vibrateManager = new VibrateManager();
-            GameEntity gameEntity = new GameEntity();
-            UserEntity userEntity = new UserEntity();
-            PlatformRepository platformRepository = new PlatformRepository();
-            ObstacleRepository obstacleRepository = new ObstacleRepository();
-            PlatformPool platformPool = new PlatformPool(platformPrefabs);
-            ObstaclePool obstaclePool = new ObstaclePool(obstaclePrefabs);
-            GameSystemEvents events_Game = new GameSystemEvents();
-            HomeSystemEvents events_Home = new HomeSystemEvents();
-            LoseSystemEvents events_Lose = new LoseSystemEvents();
-            WinSystemEvents events_Win = new WinSystemEvents();
-            PauseSystemEvents events_Pause = new PauseSystemEvents();
-            LevelSelectSystemEvents events_LevelSelect = new LevelSelectSystemEvents();
-
-            // Step 2：注入 ctx
-            ctx.runner = this;
-            ctx.mainCamera = Camera.main;
-            ctx.inputModule = inputModule;
-            ctx.audioManager = audioManager;
-            ctx.vfxManager = vfxManager;
-            ctx.adsManager = adsManager;
-            ctx.vibrateManager = vibrateManager;
-            ctx.playerEntity = playerEntity;
-            ctx.lavaEntity = lavaEntity;
-            ctx.gameEntity = gameEntity;
-            ctx.userEntity = userEntity;
-            ctx.gameConfig = gameConfig;
-            ctx.platformRepository = platformRepository;
-            ctx.obstacleRepository = obstacleRepository;
-            ctx.platformPool = platformPool;
-            ctx.obstaclePool = obstaclePool;
-            ctx.events_Game = events_Game;
-            ctx.events_Home = events_Home;
-            ctx.events_Lose = events_Lose;
-            ctx.events_Win = events_Win;
-            ctx.events_Pause = events_Pause;
-            ctx.events_LevelSelect = events_LevelSelect;
-
-            // Step 3：注入面板引用，初始化各面板（Ctor 只调一次）
-            ctx.panel_MainMenu = panel_MainMenu;
-            ctx.panel_HUD = panel_HUD;
-            ctx.panel_Lose = panel_Lose;
-            ctx.panel_Win = panel_Win;
-            ctx.panel_Pause = panel_Pause;
-            ctx.panel_LevelSelect = panel_LevelSelect;
-            ctx.panel_Settings = panel_Settings;
-            ctx.panel_Busy = panel_Busy;
-
-            panel_MainMenu.Ctor();
-            panel_HUD.Ctor();
-            panel_Lose.Ctor();
-            panel_Win.Ctor();
-            panel_Pause.Ctor();
-            panel_LevelSelect.Ctor();
-            panel_Settings.Ctor();
-            panel_Busy.Ctor();
 
             // Step 4：绑定事件链路，启动初始化协程
             BindingEvents();
