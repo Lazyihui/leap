@@ -96,8 +96,8 @@ namespace WJ {
                 LavaController.Tick(ctx, dt);
                 CameraController.Tick(ctx, dt);
                 LevelController.Tick(ctx);
-                // TODO: Phase 11 — CollisionSystem.Tick(ctx)
-                // TODO: Phase 11 — HUDController.Tick(ctx)
+                CollisionSystem.Tick(ctx);
+                HUDController.Tick(ctx);
             }
 
             // 音频/特效每帧都要 Tick，与游戏状态无关

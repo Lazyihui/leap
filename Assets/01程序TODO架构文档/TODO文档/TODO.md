@@ -176,8 +176,8 @@
 
 ## Phase 11 — CollisionSystem & HUDController
 
-- [ ] `Systems_Game/CollisionSystem.cs` — 静态类，`Tick(ctx)` 每帧检测岩浆/镜头底部死亡
-- [ ] `Controllers/HUDController.cs` — 静态类，`Tick(ctx)` 刷新 Panel_HUD 上的高度/最高分 UI
+- [x] `Systems_Game/CollisionSystem.cs` — 静态类，`Tick(ctx)` 每帧检测岩浆/镜头底部死亡
+- [x] `Controllers/HUDController.cs` — 静态类，`Tick(ctx)` 刷新 Panel_HUD 上的高度/最高分 UI
 
 ---
 
