@@ -17,8 +17,7 @@ namespace WJ.Systems_Game {
 
             // 初始化资源
             // 1.生成角色
-            PlayerEntity player = PlayerDomain.Spawn(ctx, new Vector2(0f, 0f));
-            ctx.playerEntity = player;
+            PlayerDomain.Spawn(ctx, new Vector2(0f, 0f));
 
             // 2.生成平台（Phase 10 补全）
 

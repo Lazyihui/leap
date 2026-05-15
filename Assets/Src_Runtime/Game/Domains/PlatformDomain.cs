@@ -8,8 +8,7 @@ namespace WJ {
     public static class PlatformDomain {
 
         // 从 Pool 取出平台，赋值业务字段，注册到 Repository
-        public static PlatformEntity Spawn(
-            PlatformPool pool,
+        public static PlatformEntity Spawn(PlatformPool pool,
             PlatformRepository repository,
             PlatformType type,
             WallSide side,
